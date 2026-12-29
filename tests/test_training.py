@@ -18,3 +18,18 @@ def test_training_persists_reproducible_baseline_comparison(tmp_path):
     )
     assert metrics["synthetic"] is True
     assert metrics["seed"] == 7
+
+
+def test_ames_training_records_real_dataset_metadata(tmp_path, monkeypatch):
+    from house_price_lab.data import make_dataset
+
+    monkeypatch.setattr(
+        "house_price_lab.train.load_ames_housing",
+        lambda: make_dataset(n=80, seed=3),
+    )
+    report = train(tmp_path / "ames", seed=3, dataset="ames")
+
+    assert report["synthetic"] is False
+    assert report["rows"] == 80
+    assert report["target_unit"] == "USD sale price"
+    assert (tmp_path / "ames" / "metrics.json").is_file()
