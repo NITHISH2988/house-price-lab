@@ -1,0 +1,91 @@
+{
+  "dataset": "Ames Housing residential sales, mapped to the lab feature schema",
+  "synthetic": false,
+  "target_unit": "USD sale price",
+  "source": "https://jse.amstat.org/v19n3/decock/AmesHousing.txt",
+  "documentation": "https://jse.amstat.org/v19n3/decock/DataDocumentation.txt",
+  "sha256": "6cfe6cb525ba437de428653a1040e2aed7d696640bf75203786a6d7a0e67cfcc",
+  "feature_mapping": {
+    "area_sqft": "Gr Liv Area",
+    "bedrooms": "Bedroom AbvGr",
+    "age_years": "Yr Sold - Year Built",
+    "location": "Neighborhood",
+    "property_type": "Bldg Type",
+    "price": "SalePrice"
+  },
+  "notes": "One sale has Year Built after Yr Sold, so derived age_years is -1. The row is retained. This mapped subset is not a full Ames model.",
+  "rows": 2930,
+  "seed": 42,
+  "split": {
+    "strategy": "80/20 holdout plus 5-fold CV within training",
+    "random_state": 42
+  },
+  "selected_model": "random_forest",
+  "cv_mae": {
+    "mean_baseline": 56104.00435135531,
+    "ridge_alpha_10": 24042.30166849731,
+    "random_forest": 22042.620036808687
+  },
+  "test_metrics": {
+    "mae": 22362.196010935157,
+    "rmse": 33680.12935470936,
+    "r2": 0.8585164537679886
+  },
+  "error_analysis": {
+    "mean_signed_error": 1244.074507609382,
+    "median_absolute_error": 14442.791642857177,
+    "p90_absolute_error": 54296.928351851835
+  },
+  "feature_magnitudes": [
+    {
+      "feature": "numeric__age_years",
+      "magnitude": 0.43973786889146327,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "numeric__area_sqft",
+      "magnitude": 0.4304259841801495,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "numeric__bedrooms",
+      "magnitude": 0.030968827239939527,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "categorical__location_NridgHt",
+      "magnitude": 0.020604248957686457,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "categorical__location_StoneBr",
+      "magnitude": 0.011474785551499925,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "categorical__property_type_1Fam",
+      "magnitude": 0.008351756721184633,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "categorical__location_Crawfor",
+      "magnitude": 0.007437979619226338,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "categorical__location_Gilbert",
+      "magnitude": 0.007042208518974091,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "categorical__property_type_Twnhs",
+      "magnitude": 0.005397893194649047,
+      "method": "random_forest_impurity_importance"
+    },
+    {
+      "feature": "categorical__location_Edwards",
+      "magnitude": 0.004627072194218367,
+      "method": "random_forest_impurity_importance"
+    }
+  ]
+}

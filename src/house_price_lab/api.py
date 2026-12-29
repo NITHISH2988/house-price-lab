@@ -7,7 +7,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="House Price Lab", version="0.1.0")
+app = FastAPI(title="House Price Lab", version="0.2.0")
 MODEL_PATH = Path("artifacts/model.joblib")
 
 

@@ -1,0 +1,75 @@
+{
+  "dataset": "generated synthetic demonstration data",
+  "synthetic": true,
+  "target_unit": "synthetic dollars",
+  "source": "house_price_lab.data.make_dataset",
+  "rows": 1200,
+  "seed": 42,
+  "split": {
+    "strategy": "80/20 holdout plus 5-fold CV within training",
+    "random_state": 42
+  },
+  "selected_model": "ridge_alpha_10",
+  "cv_mae": {
+    "mean_baseline": 126705.59120289951,
+    "ridge_alpha_10": 22646.59644309155,
+    "random_forest": 26162.795936860563
+  },
+  "test_metrics": {
+    "mae": 20994.178718190247,
+    "rmse": 26430.577687232,
+    "r2": 0.9685740763993957
+  },
+  "error_analysis": {
+    "mean_signed_error": -565.5871784609648,
+    "median_absolute_error": 16664.769852819998,
+    "p90_absolute_error": 43201.08969971943
+  },
+  "feature_magnitudes": [
+    {
+      "feature": "numeric__area_sqft",
+      "magnitude": 124905.04443583386,
+      "method": "absolute_standardized_coefficient"
+    },
+    {
+      "feature": "categorical__location_central",
+      "magnitude": 39606.27303541639,
+      "method": "absolute_standardized_coefficient"
+    },
+    {
+      "feature": "categorical__location_rural",
+      "magnitude": 34626.565010808816,
+      "method": "absolute_standardized_coefficient"
+    },
+    {
+      "feature": "numeric__bedrooms",
+      "magnitude": 18604.234224470016,
+      "method": "absolute_standardized_coefficient"
+    },
+    {
+      "feature": "numeric__age_years",
+      "magnitude": 16888.36167261013,
+      "method": "absolute_standardized_coefficient"
+    },
+    {
+      "feature": "categorical__property_type_apartment",
+      "magnitude": 10942.769542296459,
+      "method": "absolute_standardized_coefficient"
+    },
+    {
+      "feature": "categorical__property_type_house",
+      "magnitude": 9592.2267636273,
+      "method": "absolute_standardized_coefficient"
+    },
+    {
+      "feature": "categorical__location_suburban",
+      "magnitude": 4979.708024607337,
+      "method": "absolute_standardized_coefficient"
+    },
+    {
+      "feature": "categorical__property_type_townhouse",
+      "magnitude": 1350.5427786672903,
+      "method": "absolute_standardized_coefficient"
+    }
+  ]
+}
